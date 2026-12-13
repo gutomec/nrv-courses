@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nirvana-OS na prática · Curso em vídeo</title>
+<meta name="description" content="Curso em vídeo para usar o Nirvana-OS e o Nirvana Desktop, do primeiro pedido à equipe de IA que trabalha sozinha. Seis capítulos de aulas curtas.">
+<link rel="canonical" href="https://courses.nrv.sh/nirvana-os/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nirvana-OS na prática">
+<meta property="og:description" content="Do primeiro pedido à equipe que trabalha sozinha, em seis capítulos de aulas curtas.">
+<meta property="og:url" content="https://courses.nrv.sh/nirvana-os/">
+<meta property="og:image" content="https://courses.nrv.sh/nirvana-os/capas/aula-1.1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0071e3;
+    --line: rgba(0, 0, 0, 0.08);
+    --nav: rgba(251, 251, 253, 0.8);
+    --pending-a: #e8e8ed;
+    --pending-b: #d2d2d7;
+    --ready: #1d8a3a;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --accent: #2997ff;
+      --line: rgba(255, 255, 255, 0.12);
+      --nav: rgba(22, 22, 23, 0.8);
+      --pending-a: #2c2c2e;
+      --pending-b: #1c1c1e;
+      --ready: #30d158;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 52px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.47;
+    letter-spacing: -0.022em;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1120px, 100% - 44px); margin: 0 auto; }
+
+  /* Navigation */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--nav);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; gap: 16px; }
+  .nav-brand { font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .nav-links { display: flex; gap: 22px; font-size: 12px; color: var(--muted); overflow-x: auto; scrollbar-width: none; }
+  .nav-links a { white-space: nowrap; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; text-align: center; }
+  .eyebrow { font-size: 17px; font-weight: 600; color: var(--accent); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px); line-height: 1.05; font-weight: 700;
+    letter-spacing: -0.015em; margin: 0 0 18px;
+  }
+  .hero p.lead { font-size: clamp(21px, 2.4vw, 28px); line-height: 1.25; color: var(--muted); margin: 0 auto; max-width: 720px; font-weight: 500; }
+  .stats { display: flex; justify-content: center; gap: clamp(28px, 6vw, 72px); margin-top: 48px; flex-wrap: wrap; }
+  .stat strong { display: block; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.1; }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .progress { width: min(420px, 100%); height: 6px; border-radius: 3px; background: var(--line); margin: 36px auto 0; overflow: hidden; }
+  .progress div { height: 100%; background: var(--accent); border-radius: 3px; }
+
+  /* Player */
+  .theater { background: #000; color: #f5f5f7; padding: 56px 0 64px; }
+  .screen {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 18px; overflow: hidden; background: #000;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .screen video { width: 100%; height: 100%; display: block; background: #000; }
+  .now { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+  .now-text { max-width: 720px; }
+  .now .eyebrow { color: #2997ff; font-size: 14px; }
+  .now h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.01em; }
+  .now p { margin: 0; color: #a1a1a6; font-size: 17px; }
+  .controls { display: flex; gap: 12px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+    padding: 10px 20px; border-radius: 980px; border: 0; cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+  .pill svg { width: 14px; height: 14px; }
+  .pill.secondary { background: rgba(255, 255, 255, 0.12); color: #f5f5f7; }
+  .pill.secondary:hover { background: rgba(255, 255, 255, 0.2); }
+  .pill.primary { background: #0071e3; color: #fff; }
+  .pill.primary:hover { background: #0077ed; }
+  .pill:disabled { opacity: 0.35; cursor: default; }
+  .autoplay { font-size: 13px; color: #86868b; margin-top: 14px; }
+
+  /* Chapters */
+  .chapter { padding: 88px 0 24px; }
+  .chapter + .chapter { border-top: 1px solid var(--line); margin-top: 40px; }
+  .chapter-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .chapter-head h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.07; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.015em; }
+  .chapter-head p { margin: 0; color: var(--muted); font-size: 19px; max-width: 640px; }
+  .chapter-head p + p { margin-top: 6px; font-size: 15px; }
+  .chapter-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .badge {
+    font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none;
+    padding: 5px 12px; border-radius: 980px; white-space: nowrap;
+    background: var(--surface); color: var(--muted); border: 1px solid var(--line);
+  }
+  .badge.ready { color: var(--ready); border-color: currentColor; background: transparent; }
+  .chapter-meta small { font-size: 13px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--surface); border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.35s;
+  }
+  a.card { cursor: pointer; }
+  a.card:hover { transform: scale(1.02); box-shadow: var(--shadow); }
+  a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .card.playing { box-shadow: 0 0 0 3px var(--accent), var(--shadow); }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play {
+    position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    opacity: 0; transform: scale(0.9); transition: opacity 0.25s, transform 0.25s;
+  }
+  .play svg { width: 20px; height: 20px; margin-left: 3px; fill: #1d1d1f; }
+  a.card:hover .play, a.card:focus-visible .play { opacity: 1; transform: scale(1); }
+  .duration, .tag {
+    position: absolute; bottom: 10px; right: 10px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0; color: #fff;
+    padding: 3px 9px; border-radius: 980px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .tag { left: 10px; right: auto; background: var(--accent); display: none; }
+  .card.playing .tag { display: inline-block; }
+  .thumb.pending {
+    background: linear-gradient(135deg, var(--pending-a), var(--pending-b));
+    display: grid; place-items: center;
+  }
+  .thumb.pending span.number { font-size: 56px; font-weight: 700; color: var(--muted); opacity: 0.55; letter-spacing: -0.02em; }
+  .thumb.pending .duration { background: rgba(0, 0, 0, 0.35); }
+  .card-body { padding: 18px 20px 22px; }
+  .card-body .kicker { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 4px; letter-spacing: 0; }
+  .card-body h3 { font-size: 19px; line-height: 1.21; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.012em; }
+  .card-body p { font-size: 14px; line-height: 1.43; color: var(--muted); margin: 0; letter-spacing: -0.016em; }
+
+  footer { padding: 72px 0 56px; color: var(--muted); font-size: 12px; text-align: center; border-top: 1px solid var(--line); margin-top: 72px; }
+
+  @media (max-width: 640px) {
+    .chapter-meta { align-items: flex-start; }
+    .controls { width: 100%; }
+    .controls .pill { flex: 1; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    a.card, .play { transition: none; }
+  }
+
+  .screen iframe, .screen #player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .hero-links { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .hero-links a { font-size: 17px; font-weight: 500; padding: 11px 22px; border-radius: 980px; }
+  .hero-links a.primary { background: var(--accent); color: #fff; }
+  .hero-links a.primary:hover { opacity: 0.9; }
+  .hero-links a.secondary { color: var(--accent); }
+  .hero-links a.secondary:hover { text-decoration: underline; }
+  .card.soon .thumb img { filter: grayscale(0.35) brightness(0.75); }
+  .card.soon .duration { background: rgba(0, 0, 0, 0.7); }
+  footer a { color: var(--accent); }
+  footer a:hover { text-decoration: underline; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Capítulos">
+  <div class="wrap">
+    <a class="nav-brand" href="#topo">Nirvana-OS na prática</a>
+    <div class="nav-links" id="nav-links">
+      <a href="#assistir">Assistir</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <p class="eyebrow">Curso em vídeo</p>
+    <h1>Nirvana-OS na prática.</h1>
+    <p class="lead">Do primeiro pedido à equipe que trabalha sozinha, em seis capítulos.</p>
+    <div class="stats" id="stats"></div>
+    <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+    <div class="hero-links">
+      <a class="primary" href="#assistir">Começar pela aula 1.1</a>
+      <a class="secondary" href="https://gutomec.github.io/nirvana-desktop/pt-br/">Baixar o Nirvana Desktop</a>
+    </div>
+  </div>
+</header>
+
+<section class="theater" id="assistir" aria-label="Player">
+  <div class="wrap">
+    <div class="screen"><div id="player"></div></div>
+    <div class="now">
+      <div class="now-text">
+        <p class="eyebrow" id="now-kicker"></p>
+        <h2 id="now-title"></h2>
+        <p id="now-text"></p>
+      </div>
+      <div class="controls">
+        <button class="pill secondary" id="prev" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Anterior
+        </button>
+        <button class="pill primary" id="next" type="button">
+          Próxima
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="autoplay">Escolha uma aula e aperte o play. Quando ela termina, a próxima já fica no player.</p>
+  </div>
+</section>
+
+<main id="chapters"></main>
+
+<footer>
+  <div class="wrap">
+    <p>As aulas estão no canal <a href="https://www.youtube.com/@nirvana-os-oficial">Nirvana-OS no YouTube</a>, também na <a href="https://www.youtube.com/playlist?list=PLfwPIncc8uhE">playlist do curso</a>.</p>
+    <p><a href="https://gutomec.github.io/nirvana-desktop/pt-br/">Baixe o Nirvana Desktop</a> para fazer o que as aulas mostram.</p>
+  </div>
+</footer>
+
+<script>
+  // Filled from youtube-envio/envios.json each time a lesson goes up.
+  const youtubeIds = /*YOUTUBE_IDS*/{"1.1": "4aAPUbrdL5c"}/*END_YOUTUBE_IDS*/;
+
+  const chapters = [
+    {
+      number: 1, name: "Entenda o Nirvana", planned: "45 min",
+      outcome: "Dizer o que cada peça faz e onde ela entra num pedido.",
+      proof: "Nomeia a peça certa em pelo menos 7 de 8 situações.",
+      lessons: [
+        { id: "1.1", title: "O que é o Nirvana-OS", seconds: 165.5, text: "É o sistema que recebe um pedido, põe a equipe certa para fazer, confere e entrega os arquivos." },
+        { id: "1.2", title: "O que é o Nirvana Desktop", seconds: 132.2, text: "O Nirvana-OS faz o trabalho. O Desktop é a janela onde você conversa, começa e acompanha." },
+        { id: "1.3", title: "O que é um runtime", seconds: 111.6, text: "É o programa de IA instalado no seu computador, com o seu login. O modelo é a IA que ele usa para pensar." },
+        { id: "1.4", title: "Como o Nirvana encontra as LLMs", seconds: 121.6, text: "Ele procura os programas. Cada programa traz os modelos dele." },
+        { id: "1.5", title: "O que é um brief", seconds: 122.4, text: "É a ordem de serviço: o que entregar e como saber que ficou bom." },
+        { id: "1.6", title: "O que são squads", seconds: 100.0, text: "Equipe com processo fixo, para o que você quer feito sempre do mesmo jeito." },
+        { id: "1.7", title: "O que são mind-clones", seconds: 99.2, text: "O jeito de pensar de um especialista, tirado do que ele publicou." },
+        { id: "1.8", title: "O que são empresas", seconds: 104.5, text: "Organização com cargos, para o que pede vários olhares." },
+        { id: "1.9", title: "O que é dispatch", seconds: 98.0, text: "É a hora em que o brief sai da conversa e vai para quem faz, em segundo plano." },
+        { id: "1.10", title: "Como o Nirvana lida com skills", seconds: 104.8, text: "Skill é o manual de um tipo de tarefa. O trabalho traz quando precisa e descarta no fim." },
+        { id: "1.11", title: "O mapa completo", seconds: 90.2, text: "O pedido da oficina, do começo ao fim, em um quadro só." }
+      ]
+    },
+    {
+      number: 2, name: "Prepare e faça a primeira entrega", planned: "35 min",
+      outcome: "Instalar, entrar num runtime, criar um projeto e entregar algo pequeno.",
+      proof: "Um trabalho com o selo entregue.",
+      lessons: [
+        { id: "2.1", title: "Instale", text: "O app, o engine e os avisos do macOS e do Windows." },
+        { id: "2.2", title: "Conecte um runtime", text: "O ponto verde e o login do programa de IA." },
+        { id: "2.3", title: "Crie o projeto", text: "A pasta, a biblioteca que ele enxerga e a pasta outputs." },
+        { id: "2.4", title: "Decida o que a IA pode fazer", text: "Modo perigoso ou Perguntar antes de agir, antes da primeira conversa." },
+        { id: "2.5", title: "A primeira conversa", text: "Um documento curto que sai na própria resposta." },
+        { id: "2.6", title: "A primeira entrega", text: "O brief fornecido pelo curso, feito pelo generalista, com limite de gastos." }
+      ]
+    },
+    {
+      number: 3, name: "Peça bem", planned: "35 min",
+      outcome: "Transformar uma ideia num brief que a equipe acerta.",
+      proof: "Um brief próprio, começado pelo botão.",
+      lessons: [
+        { id: "3.1", title: "Converse até ficar claro", text: "O papel do chefe de gabinete e quando parar de conversar." },
+        { id: "3.2", title: "A anatomia do brief", text: "Objetivo, decisões, material, o que entregar e como conferir." },
+        { id: "3.3", title: "Done when", text: "Verificações que alguém de fora consegue responder com sim ou não." },
+        { id: "3.4", title: "Quem faz", text: "Empresa, squad, generalista ou deixar o Nirvana escolher." },
+        { id: "3.5", title: "Roda em, modelo e limite de gastos", text: "Onde o trabalho roda e quanto pode gastar." },
+        { id: "3.6", title: "As duas portas", text: "O botão mostra o brief antes. Um “sim” na conversa já inicia o trabalho." }
+      ]
+    },
+    {
+      number: 4, name: "Acompanhe, confira e corrija", planned: "30 min",
+      outcome: "Saber quando confiar numa entrega e como ajustá-la.",
+      proof: "Um trabalho marcado correção.",
+      lessons: [
+        { id: "4.1", title: "As cinco etapas", text: "Briefing, Trabalho, Verificação, Qualidade e Entrega." },
+        { id: "4.2", title: "Quando o trabalho pergunta", text: "Perguntas com prazo e aprovações, que só a pessoa dá." },
+        { id: "4.3", title: "Posso confiar?", text: "Os selos e a diferença entre aprovado, reprovado e não avaliado." },
+        { id: "4.4", title: "Corrija sem recomeçar", text: "O ajuste volta para a mesma equipe, e as escolhas que o brief não fez." },
+        { id: "4.5", title: "Quando dá errado", text: "Retida, travada e aguardando cota." }
+      ]
+    },
+    {
+      number: 5, name: "Monte a sua equipe", planned: "40 min",
+      outcome: "Criar skill, squad, mind-clone e empresa.",
+      proof: "Um squad próprio admitido e usado numa entrega.",
+      lessons: [
+        { id: "5.1", title: "Do que você precisa?", text: "Como decidir entre skill, squad, mind-clone, empresa ou um pack pronto." },
+        { id: "5.2", title: "A primeira skill", text: "Adicionar ao catálogo, ler os achados e usar num trabalho." },
+        { id: "5.3", title: "O primeiro squad", text: "Novo squad, com um agente." },
+        { id: "5.4", title: "O primeiro mind-clone", text: "As fontes vêm primeiro: sem material real, não há clone." },
+        { id: "5.5", title: "A primeira empresa", text: "Cargos, e os quatro pontos de partida: solo, agência, conselho e conglomerado." },
+        { id: "5.6", title: "Ponha à prova", text: "Validar, corrigir e testar com um pedido real." }
+      ]
+    },
+    {
+      number: 6, name: "Ponha para rodar sozinho", planned: "40 min",
+      outcome: "Agendar, delegar a bots e escolher o caminho de cada pedido.",
+      proof: "O projeto final.",
+      lessons: [
+        { id: "6.1", title: "Agendamentos", text: "O relatório de toda segunda, mesmo com o app fechado." },
+        { id: "6.2", title: "Bots", text: "Um ajudante de papel fixo e o que ele pode fazer sem perguntar." },
+        { id: "6.3", title: "Mais de um runtime", text: "Segunda opinião, o que fazer quando o plano acaba e o OmniRoute como opção." },
+        { id: "6.4", title: "Serviços de fora", text: "Vozes, imagens e vídeo nas contas que o aluno já tem." },
+        { id: "6.5", title: "O Nirvana sem o Desktop", text: "Usar de dentro do Claude Code ou do Codex." },
+        { id: "6.6", title: "Qual caminho usar", text: "O quadro que decide entre conversa, pedido direto, trabalho, bot e agendamento." },
+        { id: "6.7", title: "Projeto final", text: "Um pedido real, do começo ao fim." }
+      ]
+    }
+  ];
+
+  const lessons = chapters.flatMap(chapter =>
+    chapter.lessons.map(lesson => ({
+      ...lesson,
+      chapter: chapter.number,
+      youtube: youtubeIds[lesson.id] || null,
+      made: typeof lesson.seconds === "number",
+      cover: `capas/aula-${lesson.id}.jpg`
+    }))
+  );
+  const published = lessons.filter(lesson => lesson.youtube);
+
+  const formatTime = seconds => {
+    const total = Math.floor(seconds);
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+  };
+  const escapeHtml = value => value.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>';
+
+  const totalSeconds = published.reduce((sum, lesson) => sum + lesson.seconds, 0);
+  const finishedChapters = chapters.filter(chapter => chapter.lessons.every(lesson => youtubeIds[lesson.id])).length;
+  document.getElementById("stats").innerHTML = [
+    [`${published.length} de ${lessons.length}`, "aulas no ar"],
+    [`${finishedChapters} de ${chapters.length}`, "capítulos completos"],
+    [`${Math.round(totalSeconds / 60)} min`, "de vídeo"]
+  ].map(([value, label]) => `<div class="stat"><strong>${value}</strong><span>${label}</span></div>`).join("");
+  document.getElementById("progress-bar").style.width = `${(published.length / lessons.length) * 100}%`;
+
+  document.getElementById("nav-links").insertAdjacentHTML("beforeend",
+    chapters.map(chapter => `<a href="#capitulo-${chapter.number}">Capítulo ${chapter.number}</a>`).join(""));
+
+  const body = lesson => `<div class="card-body"><p class="kicker">Aula ${lesson.id}</p><h3>${escapeHtml(lesson.title)}</h3><p>${escapeHtml(lesson.text)}</p></div>`;
+
+  document.getElementById("chapters").innerHTML = chapters.map(chapter => {
+    const live = chapter.lessons.filter(lesson => youtubeIds[lesson.id]).length;
+    const badge = live === chapter.lessons.length
+      ? `<span class="badge ready">Completo · ${live} aulas</span>`
+      : live > 0
+        ? `<span class="badge">${live} de ${chapter.lessons.length} no ar</span>`
+        : `<span class="badge">Em breve</span>`;
+    const cards = lessons.filter(lesson => lesson.chapter === chapter.number).map(lesson => {
+      if (lesson.youtube) {
+        return `<a class="card" id="aula-${lesson.id}" href="#aula-${lesson.id}" data-lesson="${lesson.id}" aria-label="Assistir à aula ${lesson.id}, ${escapeHtml(lesson.title)}">
+          <div class="thumb"><img src="${lesson.cover}" alt="" loading="lazy"><span class="play">${playIcon}</span><span class="tag">No player</span><span class="duration">${formatTime(lesson.seconds)}</span></div>
+          ${body(lesson)}</a>`;
+      }
+      if (lesson.made) {
+        return `<div class="card soon" id="aula-${lesson.id}">
+          <div class="thumb"><img src="${lesson.cover}" alt="" loading="lazy"><span class="duration">Em breve</span></div>
+          ${body(lesson)}</div>`;
+      }
+      return `<div class="card" id="aula-${lesson.id}">
+        <div class="thumb pending"><span class="number">${lesson.id}</span><span class="duration">Em breve</span></div>
+        ${body(lesson)}</div>`;
+    }).join("");
+    return `<section class="chapter" id="capitulo-${chapter.number}">
+      <div class="wrap">
+        <div class="chapter-head">
+          <div>
+            <p class="eyebrow">Capítulo ${chapter.number}</p>
+            <h2>${escapeHtml(chapter.name)}.</h2>
+            <p>${escapeHtml(chapter.outcome)}</p>
+            <p>Prova de que aprendeu: ${escapeHtml(chapter.proof)}</p>
+          </div>
+          <div class="chapter-meta">${badge}<small>${chapter.lessons.length} aulas · ${chapter.planned} previstos</small></div>
+        </div>
+        <div class="grid">${cards}</div>
+      </div>
+    </section>`;
+  }).join("");
+
+  const prevButton = document.getElementById("prev");
+  const nextButton = document.getElementById("next");
+  let player = null;
+  let playerReady = false;
+  const fromHash = published.findIndex(lesson => `#aula-${lesson.id}` === location.hash);
+  let current = fromHash >= 0 ? fromHash : 0;
+
+  // Cueing never starts playback: views count only when the person presses play in the player.
+  function select(index) {
+    current = index;
+    const lesson = published[index];
+    document.getElementById("now-kicker").textContent = `Capítulo ${lesson.chapter} · Aula ${lesson.id} · ${formatTime(lesson.seconds)}`;
+    document.getElementById("now-title").textContent = lesson.title;
+    document.getElementById("now-text").textContent = lesson.text;
+    prevButton.disabled = index === 0;
+    nextButton.disabled = index === published.length - 1;
+    document.querySelectorAll(".card.playing").forEach(card => card.classList.remove("playing"));
+    document.querySelector(`[data-lesson="${lesson.id}"]`).classList.add("playing");
+    history.replaceState(null, "", `#aula-${lesson.id}`);
+    if (playerReady) player.cueVideoById(lesson.youtube);
+  }
+
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player("player", {
+      videoId: published[current].youtube,
+      playerVars: { rel: 0, playsinline: 1, hl: "pt-BR" },
+      events: {
+        onReady: () => { playerReady = true; },
+        onStateChange: event => {
+          if (event.data === YT.PlayerState.ENDED && current < published.length - 1) select(current + 1);
+        }
+      }
+    });
+  };
+
+  document.getElementById("chapters").addEventListener("click", event => {
+    const card = event.target.closest("[data-lesson]");
+    if (!card) return;
+    event.preventDefault();
+    select(published.findIndex(lesson => lesson.id === card.dataset.lesson));
+    document.getElementById("assistir").scrollIntoView({ behavior: "smooth" });
+  });
+  prevButton.addEventListener("click", () => select(current - 1));
+  nextButton.addEventListener("click", () => select(current + 1));
+
+  if (published.length) select(current);
+  const api = document.createElement("script");
+  api.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(api);
+</script>
+</body>
+</html>
