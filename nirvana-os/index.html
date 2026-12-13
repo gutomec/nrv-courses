@@ -192,6 +192,20 @@
   .hero-links a.secondary:hover { text-decoration: underline; }
   .card.soon .thumb img { filter: grayscale(0.35) brightness(0.75); }
   .card.soon .duration { background: rgba(0, 0, 0, 0.7); }
+  .chip-soon {
+    position: absolute; top: 10px; left: 10px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0;
+    color: #fff;
+    padding: 4px 11px; border-radius: 980px;
+    background: rgba(29, 29, 31, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .chip-soon::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: #ff9f0a; flex-shrink: 0;
+  }
   footer a { color: var(--accent); }
   footer a:hover { text-decoration: underline; }
   footer p { margin: 6px 0; }
@@ -392,11 +406,11 @@
       }
       if (lesson.made) {
         return `<div class="card soon" id="aula-${lesson.id}">
-          <div class="thumb"><img src="${lesson.cover}" alt="" loading="lazy"><span class="duration">Em breve</span></div>
+          <div class="thumb"><img src="${lesson.cover}" alt="" loading="lazy"><span class="chip-soon">em breve...</span><span class="duration">${formatTime(lesson.seconds)}</span></div>
           ${body(lesson)}</div>`;
       }
       return `<div class="card" id="aula-${lesson.id}">
-        <div class="thumb pending"><span class="number">${lesson.id}</span><span class="duration">Em breve</span></div>
+        <div class="thumb pending"><span class="number">${lesson.id}</span><span class="chip-soon">em breve...</span></div>
         ${body(lesson)}</div>`;
     }).join("");
     return `<section class="chapter" id="capitulo-${chapter.number}">
